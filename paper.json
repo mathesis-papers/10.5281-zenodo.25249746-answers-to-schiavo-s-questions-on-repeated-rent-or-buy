@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 82406,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "6992e6d5e173da44749231bf48f5de89bb0b52c713b81d037f2d36baa490670d",
+      "sha256": "6992e6d5e173da44749231bf48f5de89bb0b52c713b81d037f2d36baa490670d"
+    },
+    "source": {
+      "bytes": 11384,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "8414360c2e20cc24d95c3053e2883f1a791d2dffa8f9c93196341363f48c0119",
+      "sha256": "8414360c2e20cc24d95c3053e2883f1a791d2dffa8f9c93196341363f48c0119"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer Schiavo’s third open question (arXiv:2611.06955v1, §5.B, p. 15) affirmatively: one guarded early reset at the first decrease yields a deterministic rule that is 3-competitive on all finite sessions with nonnegative increments and loses at most 2K on at most two constant runs, for every K > 0. Answers to the other three questions give the sharp loss PK for the threshold rule on P increasing runs, the bound PK for the drop-aware rule on arbitrary runs, and an approximate-run bound without the extra εK. Further corollaries determine the drop-aware rule’s exact price triples and improve the perturbation bound for increasing runs.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "682d15a0b5d19329f00d30aec6c24017f1a1240c",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/SchiavoTwoRunRentOrBuy.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 82406,
+      "sha256": "6992e6d5e173da44749231bf48f5de89bb0b52c713b81d037f2d36baa490670d",
+      "url": "/api/v1/collected-papers/schiavo-2026-two-run-rent-or-buy/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-16T20:03:48.862047518Z",
+    "record": "schiavo-2026-two-run-rent-or-buy",
+    "repository_name": "10.5281-zenodo.25249746-answers-to-schiavo-s-questions-on-repeated-rent-or-buy",
+    "source": {
+      "bytes": 11384,
+      "sha256": "8414360c2e20cc24d95c3053e2883f1a791d2dffa8f9c93196341363f48c0119",
+      "url": "/api/v1/collected-papers/schiavo-2026-two-run-rent-or-buy/files/source?version=2"
+    },
+    "title": "Answers to Schiavo’s questions on repeated rent-or-buy",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-16T20:03:48.862047518Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "schiavo-2026-two-run-rent-or-buy"
+  }
+}

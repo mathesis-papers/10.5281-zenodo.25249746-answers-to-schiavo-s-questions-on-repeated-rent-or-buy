@@ -1,0 +1,268 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:schiavo-2026-two-run-rent-or-buy:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "682d15a0b5d19329f00d30aec6c24017f1a1240c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/SchiavoTwoRunRentOrBuy.lean"
+      },
+      "lineage": "collected:schiavo-2026-two-run-rent-or-buy:s1",
+      "macros": {
+        "\\acc": "\\mathrm{acc}",
+        "\\drop": "\\mathrm{drop}",
+        "\\gu": "\\mathrm{G}",
+        "\\leanfile": "\\href{https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/#1.lean}{\\texttt{#2}}",
+        "\\opt": "\\mathrm{OPT}",
+        "\\thr": "\\mathrm{thr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schiavo-2026-two-run-rent-or-buy",
+      "scope": "in_scope",
+      "statement": "For every schedule $r$, we have $C_{\\gu}\\le 3C_r$ and, if $P\\le2$,\n$C_{\\gu}\\le C_r+2K$. In particular both bounds hold against $\\opt$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Answers to Schiavo’s questions on repeated rent-or-buy",
+      "toolchain": null,
+      "version": 2,
+      "work": "schiavo-2026-two-run-rent-or-buy"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:schiavo-2026-two-run-rent-or-buy:2:s2",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "682d15a0b5d19329f00d30aec6c24017f1a1240c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/SchiavoTwoRunRentOrBuy.lean"
+      },
+      "lineage": "collected:schiavo-2026-two-run-rent-or-buy:s2",
+      "macros": {
+        "\\acc": "\\mathrm{acc}",
+        "\\drop": "\\mathrm{drop}",
+        "\\gu": "\\mathrm{G}",
+        "\\leanfile": "\\href{https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/#1.lean}{\\texttt{#2}}",
+        "\\opt": "\\mathrm{OPT}",
+        "\\thr": "\\mathrm{thr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schiavo-2026-two-run-rent-or-buy",
+      "scope": "in_scope",
+      "statement": "On every session, $C_{\\drop}\\le\\opt+PK$. For nondecreasing increments\nthe same bound holds for $C_{\\thr}$. For each fixed $P\\ge1$ the supremum\nof either loss on nondecreasing sessions with $P$ runs is $PK$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Answers to Schiavo’s questions on repeated rent-or-buy",
+      "toolchain": null,
+      "version": 2,
+      "work": "schiavo-2026-two-run-rent-or-buy"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:schiavo-2026-two-run-rent-or-buy:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "682d15a0b5d19329f00d30aec6c24017f1a1240c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/SchiavoTwoRunRentOrBuy.lean"
+      },
+      "lineage": "collected:schiavo-2026-two-run-rent-or-buy:s3",
+      "macros": {
+        "\\acc": "\\mathrm{acc}",
+        "\\drop": "\\mathrm{drop}",
+        "\\gu": "\\mathrm{G}",
+        "\\leanfile": "\\href{https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/#1.lean}{\\texttt{#2}}",
+        "\\opt": "\\mathrm{OPT}",
+        "\\thr": "\\mathrm{thr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schiavo-2026-two-run-rent-or-buy",
+      "scope": "in_scope",
+      "statement": "For each fixed $P\\ge1$, the supremum of the drop-aware rule's loss on\nnonincreasing sessions with $P$ runs is $PK$ as well. In the terminology\nof Schiavo's Table~1, a finite triple $(b,d,u)\\in[0,\\infty)^3$ satisfies\n\\[\n C_{\\drop}\\le\\opt+(b+dP_-+uP_+)K\n \\quad\\hbox{on every session}\n\\]\nif and only if $b\\ge1$, $d\\ge1$ and $u\\ge1$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Answers to Schiavo’s questions on repeated rent-or-buy",
+      "toolchain": null,
+      "version": 2,
+      "work": "schiavo-2026-two-run-rent-or-buy"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:schiavo-2026-two-run-rent-or-buy:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "682d15a0b5d19329f00d30aec6c24017f1a1240c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/SchiavoTwoRunRentOrBuy.lean"
+      },
+      "lineage": "collected:schiavo-2026-two-run-rent-or-buy:s4",
+      "macros": {
+        "\\acc": "\\mathrm{acc}",
+        "\\drop": "\\mathrm{drop}",
+        "\\gu": "\\mathrm{G}",
+        "\\leanfile": "\\href{https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/#1.lean}{\\texttt{#2}}",
+        "\\opt": "\\mathrm{OPT}",
+        "\\thr": "\\mathrm{thr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schiavo-2026-two-run-rent-or-buy",
+      "scope": "in_scope",
+      "statement": "Under the billing convention of Schiavo's Remark~10, with cost\n$C'_r=\\sum_{t=1}^T\\bigl(Kr_t+(1-r_t)h_t\\bigr)$ and the same decisions,\nthe drop-aware loss is at most $PK$. Its supremum on $P$ monotone runs\nis $PK$ in either direction. The threshold rule has the same sharp bound\non nondecreasing runs.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Answers to Schiavo’s questions on repeated rent-or-buy",
+      "toolchain": null,
+      "version": 2,
+      "work": "schiavo-2026-two-run-rent-or-buy"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:schiavo-2026-two-run-rent-or-buy:2:s5",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "682d15a0b5d19329f00d30aec6c24017f1a1240c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/SchiavoTwoRunRentOrBuy.lean"
+      },
+      "lineage": "collected:schiavo-2026-two-run-rent-or-buy:s5",
+      "macros": {
+        "\\acc": "\\mathrm{acc}",
+        "\\drop": "\\mathrm{drop}",
+        "\\gu": "\\mathrm{G}",
+        "\\leanfile": "\\href{https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/#1.lean}{\\texttt{#2}}",
+        "\\opt": "\\mathrm{OPT}",
+        "\\thr": "\\mathrm{thr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schiavo-2026-two-run-rent-or-buy",
+      "scope": "in_scope",
+      "statement": "Let $q$ be a nonnegative increment sequence with $P\\ge1$ runs,\n$\\lambda=1+\\varepsilon\\ge1$, and $q_i\\le a_i\\le\\lambda q_i$ at every index.\nThen $C_{\\thr}(a)\\le\\lambda\\bigl(\\opt(a)+(2P-1)K\\bigr)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Answers to Schiavo’s questions on repeated rent-or-buy",
+      "toolchain": null,
+      "version": 2,
+      "work": "schiavo-2026-two-run-rent-or-buy"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:schiavo-2026-two-run-rent-or-buy:2:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "682d15a0b5d19329f00d30aec6c24017f1a1240c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/SchiavoTwoRunRentOrBuy.lean"
+      },
+      "lineage": "collected:schiavo-2026-two-run-rent-or-buy:s6",
+      "macros": {
+        "\\acc": "\\mathrm{acc}",
+        "\\drop": "\\mathrm{drop}",
+        "\\gu": "\\mathrm{G}",
+        "\\leanfile": "\\href{https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/#1.lean}{\\texttt{#2}}",
+        "\\opt": "\\mathrm{OPT}",
+        "\\thr": "\\mathrm{thr}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "schiavo-2026-two-run-rent-or-buy",
+      "scope": "in_scope",
+      "statement": "Under the hypotheses of Theorem~\\ref{approx}, if $q$ is nondecreasing, then\n\\[\n C_{\\thr}(a)\\le\\lambda\\bigl(\\opt(a)+PK\\bigr).\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Answers to Schiavo’s questions on repeated rent-or-buy",
+      "toolchain": null,
+      "version": 2,
+      "work": "schiavo-2026-two-run-rent-or-buy"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\hypersetup{pdftitle={Answers to Schiavo's questions on repeated rent-or-buy},pdfauthor={Haobo Ma, Wenlin Zhang},pdfsubject={Online algorithms, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\thr}{\mathrm{thr}}
+\newcommand{\drop}{\mathrm{drop}}
+\newcommand{\gu}{\mathrm{G}}
+\newcommand{\acc}{\mathrm{acc}}
+\newcommand{\leanfile}[2]{\href{https://github.com/the-omega-institute/trureturing/blob/682d15a0b5d19329f00d30aec6c24017f1a1240c/D5/S3/Combinatorics/OnlineAlgorithms/#1.lean}{\texttt{#2}}}
+\title{Answers to Schiavo's questions\\ on repeated rent-or-buy}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Schiavo's third open question (arXiv:2611.06955v1, \S5.B, p.~15)
+affirmatively: one guarded early reset at the first decrease yields a
+deterministic rule that is $3$-competitive on all finite sessions with
+nonnegative increments and loses at most $2K$ on at most two constant runs,
+for every $K>0$. Answers to the other three questions give the sharp loss
+$PK$ for the threshold rule on $P$ increasing runs, the bound $PK$ for the
+drop-aware rule on arbitrary runs, and an approximate-run bound without the
+extra $\varepsilon K$. Further corollaries determine the drop-aware rule's
+exact price triples and improve the perturbation bound for increasing runs.
+\end{abstract}
+
+\section{One early reset}
+Can one keep the best deterministic two-run loss and a constant competitive
+ratio? The answer is yes. Schiavo's threshold rule is $2$-competitive but can
+lose nearly $3K$ on two runs. His drop-aware rule attains the optimal $2K$
+loss by resetting at every decrease, which can cost arbitrarily much relative
+to the optimum \cite[Theorem~1, \S5.A and Theorems~16, 18]{S}.
+We let a completed threshold cycle pay for one such reset. Both bounds
+compare with the offline minimum. In a related TCP acknowledgment model,
+Harada, Kawase and Sumita \cite[\S1.1]{H} compare expected regret with
+the best of a given set of online experts.
+
+\paragraph{Costs and decisions.}
+Fix $K>0$ and an integer $T\ge1$. In Schiavo's model
+\cite[Definitions 2--5]{S}, call $t=1,\ldots,T$ sees
+the nonnegative increments $a_1,\ldots,a_{t-1}$ and chooses $r_t\in\{0,1\}$
+without knowing $T$. Write $h_1=0$ and $h_{t+1}=(1-r_t)h_t+a_t$ for $t<T$.
+The cost $C_r=\sum_{t=1}^T(h_t+Kr_t)$ includes rent even at a reset
+($r_t=1$) and on the final call. There is no terminal charge.
+Write $\opt=\min_r C_r$. Let $P$ count maximal constant blocks of increments,
+so $P=0$ for $T=1$.
+
+All three rules take $r_1=0$. Let $\acc$ be the sum of rents on
+nonreset calls since the last reset, initially zero. An ordinary reset occurs
+when $\acc+h_t\ge K$. A decrease means $t\ge3$ and $a_{t-1}<a_{t-2}$.
+The threshold rule resets only at ordinary crossings. The drop-aware rule
+also resets at every decrease. Our rule $\gu$ adds a reset only at the
+\emph{first} decrease, and only if an ordinary crossing occurred on a
+strictly earlier call. A simultaneous crossing costs one reset. Even a
+decrease that triggers no reset uses up the opportunity.
+
+\begin{theorem}\label{main}
+For every schedule $r$, we have $C_{\gu}\le 3C_r$ and, if $P\le2$,
+$C_{\gu}\le C_r+2K$. In particular both bounds hold against $\opt$.
+\end{theorem}
+
+\begin{proof}
+Partition calls $2,\ldots,T$ at $\gu$'s resets, including each reset in the
+cycle it ends. Write $R$ for the cycle's total rent under $\gu$, $H$ for
+its last rent and $Q$ for the cost of $r$ there. Then $R-H<K$, and $H$
+is the sum of increments first billed in this cycle. If $r$ resets in the
+cycle, it pays each such increment at least once and hence $Q\ge K+H>R$.
+Otherwise its incoming carry is nonnegative and it retains every increment,
+so again $Q\ge R$. This is the cycle comparison in
+\cite[Proposition~6]{S}.
+
+A cycle ending at an ordinary crossing costs $R+K\le2Q$, since $Q\ge R\ge K$. A final cycle
+without a reset costs at most $Q$. An early reset below threshold adds
+at most $K$ to this accounting, once. Whenever it occurs, a previous
+ordinary cycle already gives $C_r\ge K$. Thus $C_{\gu}\le3C_r$,
+including when $r$ pays for a reset on call one.
+
+Suppose $P\le2$. With no decrease, or with a crossing strictly before the
+decrease, $\gu$ agrees with the drop-aware rule. Schiavo's Theorem~18
+gives the bound, also proved below. Otherwise, the first cycle extends
+at least to the decrease. If it ends without a reset, its loss is at most
+zero. If it ends with a reset, its loss is at most $K$ by $R\le Q$.
+All remaining increments are equal. Starting from zero history after the
+reset, $\gu$ follows the threshold rule there and loses at most $K$ by
+\cite[Remark~9]{S}. Indeed, prepend a free dummy call to this suffix
+and discard the comparator's incoming carry, which only lowers its rents
+until its next reset. An empty suffix costs zero, as does the entire
+one-call session for $\gu$.
+\end{proof}
+
+The factor three is sharp for $\gu$. Take $m\ge2$ increments of size
+$x=2K/[m(m+1)]$, then one zero. The rents $x,2x,\ldots,mx$ sum to $K$.
+The rule resets at equality and again at the decrease, paying $3K$.
+Never resetting costs $K+mx$, so the ratio is at least
+$3/(1+2/(m+1))$, tending to three. Schiavo's Theorem~16 supplies the
+separate $2K$ lower bound in the supremum over at most two runs for
+every deterministic rule.
+
+\section{One reset price per run}
+We next answer the first two questions in \cite[\S5.B, p.~15]{S}.
+An increase can occur in the middle of a cycle that already contains
+several rates. We split such a cycle into constant tails and divide
+its reset price among them.
+
+\begin{theorem}\label{runs}
+On every session, $C_{\drop}\le\opt+PK$. For nondecreasing increments
+the same bound holds for $C_{\thr}$. For each fixed $P\ge1$ the supremum
+of either loss on nondecreasing sessions with $P$ runs is $PK$.
+\end{theorem}
+
+\begin{proof}
+Associate increment $a_i$ with call $i+1$. For rate $x\ge0$, integer $j\ge0$
+and price $b\ge0$, put
+\[
+ g_x(j)=xj(j+1)/2,\qquad
+ f_b(x)=\inf_{n\ge1}\frac{b+g_x(n)}{n},\qquad f(x)=f_K(x),
+\]
+where $n$ is integral. The difference of consecutive averages is
+$(g_x(n)-b)/(n(n+1))$. Thus $g_x(m-1)\le b\le g_x(m)$ makes $m\ge1$
+a minimizer, including ties. Also $f_b(0)=0$ and $f_b(x)\ge x$.
+
+\paragraph{Cost on a nondecreasing cycle.}
+Empty cycles contribute zero. Otherwise start with zero carry and write
+$0=x_0\le x_1\le\cdots\le x_\ell$ for the
+increments, with $x_0$ an auxiliary zero. Each difference $d_i=x_i-x_{i-1}$
+contributes a constant tail of length $m_i=\ell-i+1$. The total rent is
+$R=\sum_i g_{d_i}(m_i)$, and the rent before the last call is
+$R^-=\sum_i g_{d_i}(m_i-1)$. For any $b_i\ge0$ summing to $K$,
+\[
+ \sum_{j=1}^{\ell} f(x_j)\ \ge\ \sum_{i=1}^{\ell} m_i f_{b_i}(d_i).
+\]
+Indeed, at call $j$ the numerator $K+g_{x_j}(n)$ dominates
+$\sum_{i\le j}(b_i+g_{d_i}(n))$ for each $n$. Divide by $n$, bound each
+term below by its infimum and sum over $j$.
+
+If $R^-<K\le R$, choose $b_i$ between $g_{d_i}(m_i-1)$ and
+$g_{d_i}(m_i)$ by interpolating all endpoints with weight
+$(K-R^-)/(R-R^-)$. The right side is then $K+R$. If $R<K$, first allocate
+$g_{d_i}(m_i)$ to each tail and distribute the surplus arbitrarily.
+Monotonicity in price gives a lower bound $2R$ on the right side.
+Thus an unfinished cycle leaves at least $R$ in excess of its rent,
+enough to cover its entire remaining history $x_1+\cdots+x_\ell\le R$.
+
+Put $F=\sum_{i=1}^{T-1} f(a_i)$ and let $P_-,P_+$ count decreases and
+increases. Separate out each call at which the rate decreases. It costs
+the drop-aware rule $e+x+K$ for incoming carry $e$ and new increment $x$.
+The immediately preceding unfinished cycle covers $e$ as just shown
+($e=0$ if the preceding call reset), and $f(x)\ge x$. The rule then
+starts afresh. Between these calls every complete cycle satisfies the
+crossing condition above, and the last unfinished one also covers its
+rent. Hence $C_{\drop}\le F+P_-K$.
+
+\paragraph{Cost of any comparator.}
+Here the incoming carry $u$ is the history retained from the previous call,
+before the new increment $x$ is added. A decision $r\in\{0,1\}$ therefore
+costs $c=u+x+Kr$ and leaves $u'=(1-r)(u+x)$.
+Use Schiavo's relative values \cite[Lemmas~7, 8, 14]{S}. For $x>0$, carry
+$u\ge0$ and integral $j\ge0$, set
+\[
+ V^x_j(u)=K+g_x(j)+ju-jf(x),\qquad W_x(u)=\min_{j\ge0}V^x_j(u).
+\]
+The minimum exists by quadratic growth. We have $V^x_j(u)\ge ju$,
+$0\le W_x(u)\le K$ and $W_x(0)=0$ by the optimal period and the $j=0$
+candidate. For $0<x\le y$, let $L$ minimize the average at $y$.
+Then $f(y)-f(x)\ge(y-x)(L+1)/2$. For $j\le L$ this gives
+$V^y_j(u)-V^x_j(u)\le(y-x)j(j-L)/2\le0$. For $j>L$ use
+$W_y(u)\le V^y_L(u)=Lu\le V^x_j(u)$. Thus $W_y(u)\le W_x(u)$.
+At zero rate put $W_0(0)=0$ and $W_0(u)=K$ for $u>0$, preserving this order.
+
+If $u'$ is the carry after a decision of cost $c$, then
+\begin{equation}\label{bell}
+ c-f(x)\ \ge\ W_x(u)-W_x(u').
+\end{equation}
+For $x>0$ use $V^x_{j+1}(u)=u+x-f(x)+V^x_j(u+x)$,
+minimizing over $j$ for retention or taking $j=0$ for reset.
+At $x=0$ retention leaves $u$ fixed and a reset costs at least $K$.
+Summing \eqref{bell} starts with zero potential and subtracts at most $K$
+at the end. Each change from $x$ to $y$ adds $W_y(u)-W_x(u)$, nonnegative
+at a decrease and at least $-K$ at an increase.
+Consequently $C_r\ge F-(1+P_+)K$ and the loss is at most
+$(1+P_-+P_+)K=PK$ for $P\ge1$. For $P=0$ the rule pays zero.
+
+\paragraph{Sharpness.}
+For an integer $N\ge2$, take runs $i=1,\ldots,P$ of length
+$L_i=N^{P-i+1}$ and rate $x_i=2K/[L_i(L_i+1)]$. The rates increase.
+Both rules reset exactly at each run's last call since $g_{x_i}(L_i)=K$,
+paying $2PK$ in all. Never resetting costs
+\[
+ PK+\sum_{i<j}L_i x_i L_j
+ \ \le\ PK+\frac{P(P-1)K}{N},
+\]
+since $L_j/L_i\le1/N$. This schedule bounds $\opt$ from above.
+Letting $N$ grow with $P$ fixed proves the stated supremum.
+\end{proof}
+
+\begin{corollary}\label{prices}
+For each fixed $P\ge1$, the supremum of the drop-aware rule's loss on
+nonincreasing sessions with $P$ runs is $PK$ as well. In the terminology
+of Schiavo's Table~1, a finite triple $(b,d,u)\in[0,\infty)^3$ satisfies
+\[
+ C_{\drop}\le\opt+(b+dP_-+uP_+)K
+ \quad\hbox{on every session}
+\]
+if and only if $b\ge1$, $d\ge1$ and $u\ge1$.
+\end{corollary}
+\begin{proof}
+Fix $P$ and let $m\ge2$. Take $m$ increments of size
+$x=2K/[m(m+1)]$, then $P-1$ singleton runs of rates
+$x/2,x/4,\ldots,x/2^{P-1}$. The first run ends at a threshold reset,
+and every subsequent call is a decrease reset. The drop-aware cost is
+$(P+1)K+\sum_{j=1}^{P-1}x/2^j$, whereas never resetting costs
+\[
+ K+(P-1)mx+\sum_{j=1}^{P-1}(P-j)x/2^j.
+\]
+The loss is therefore at least
+$PK-(P-1)mx-\sum_{j=1}^{P-1}(P-j-1)x/2^j$, tending to $PK$ as
+$m\to\infty$. Theorem~\ref{runs} gives the matching upper bound.
+The case $P=1$ forces $b\ge1$. Letting $P\to\infty$ in the decreasing
+and increasing sharpness bounds gives $d\ge1$ and $u\ge1$, respectively,
+for every finite $b$. Conversely these three inequalities and
+$P=1+P_-+P_+$ imply the claimed price bound by Theorem~\ref{runs}.
+The one-call session costs the rule zero.
+\end{proof}
+
+\begin{corollary}\label{billing}
+Under the billing convention of Schiavo's Remark~10, with cost
+$C'_r=\sum_{t=1}^T\bigl(Kr_t+(1-r_t)h_t\bigr)$ and the same decisions,
+the drop-aware loss is at most $PK$. Its supremum on $P$ monotone runs
+is $PK$ in either direction. The threshold rule has the same sharp bound
+on nondecreasing runs.
+\end{corollary}
+\begin{proof}
+Let $e,u$ be the final retained carries of the rule and comparator,
+and $A=\sum_i a_i$. Across all resets, each cleared increment is counted once,
+so $C_{\drop}-C'_{\drop}=A-e$ and $C_r-C'_r=A-u$.
+Retaining the surplus of the final unfinished cycle in Theorem~\ref{runs}
+gives $C_{\drop}+e\le F+P_-K$. Retaining its final potential gives
+$C_r\ge F-P_+K-W_{a_{T-1}}(u)$ for $T\ge2$. Hence
+\[
+ C'_{\drop}-C'_r\le(P_-+P_+)K+W_{a_{T-1}}(u)-u\le PK.
+\]
+The sharpness families in Theorem~\ref{runs} and Corollary~\ref{prices}
+end with $e=0$ and with the never-reset carry tending to zero: these
+carries are $\sum_i2K/(L_i+1)$ and $mx+\sum_jx/2^j$, respectively.
+Thus their primed losses tend to $PK$ as well. The two rules coincide
+on nondecreasing inputs; a one-call session costs zero.
+\end{proof}
+
+\section{Approximate runs}
+Schiavo's fourth question concerns the extra $\varepsilon K$ in
+\cite[Remark~11]{S}. We remove it by discounting early reset choices
+in the potential, so that a fresh state has value zero.
+
+\begin{theorem}\label{approx}
+Let $q$ be a nonnegative increment sequence with $P\ge1$ runs,
+$\lambda=1+\varepsilon\ge1$, and $q_i\le a_i\le\lambda q_i$ at every index.
+Then $C_{\thr}(a)\le\lambda\bigl(\opt(a)+(2P-1)K\bigr)$.
+\end{theorem}
+
+\begin{proof}
+First suppose that every $q_i$ is positive.
+Replay the threshold schedule $s$ for $a$ on $q$. Write
+$\theta=K/\lambda$ and $\delta=K-\theta$. For fixed decisions each rent
+and test value is linear in the increments with nonnegative coefficients.
+So on $q$ a reset requires a test of at least $\theta$, and retention
+requires a test strictly below $K$. The incoming carry $e$ and accumulator
+$A$ on $q$ therefore satisfy $0\le e\le A<K$.
+
+At rate $x>0$ put $R_j=g_x(j)+je$ and let $k$ be the first positive index
+with $A+R_k\ge K$. Use the following modification of Schiavo's potential,
+with $V_j=V^x_j$.
+\[
+ D_x(e,A)=\max\bigl(\{V_k(e)\}\cup
+ \{V_m(e)-\delta:1\le m<k,\ A+R_m\ge\theta\}\bigr).
+\]
+Let $L$ be the first index with $g_x(L)\ge K$. Then $k\le L$ and
+$f(x)=(K+g_x(L))/L\ge Lx$ since $K>g_x(L-1)$. At $(0,0)$ we have
+$k=L$ and $V_L(0)=0$. For an early candidate $m<L$,
+$mf(x)\ge m(m+1)x=2g_x(m)$, so $V_m(0)\le K-g_x(m)\le\delta$.
+Hence $D_x(0,0)=0$.
+
+We claim $W_x(e)\le D_x(e,A)\le W_x(e)+K$. The lower bound uses
+$V_k$. For $1\le m\le k\le L$ and $0\le j<m$, using $f(x)\ge Lx$ gives
+\[
+ V_m(e)-V_j(e)\le R_{m-1}+e+mx-f(x)<K-A+e\le K.
+\]
+For $j\ge m$ the claim follows from $V_j(e)\ge0$ if $V_m(e)\le K$.
+Otherwise $e+x(m+1)/2>f(x)$, so
+$V_j(e)-V_m(e)=(j-m)(e+x(j+m+1)/2-f(x))\ge0$.
+Minimize in $j$ and take the maximum over candidates.
+
+Write $D,D'$ for values at the same rate before and after one call,
+$c$ for its replay cost and $r$ for its reset bit. Then
+\[
+ c-f(x)\le D-D'+r\delta.
+\]
+Indeed, on retention the next crossing index is $k-1$ since
+$A'=A+e+x$, $e'=e+x$ and $A'+g_x(j)+je'=A+R_{j+1}$.
+Each next candidate shifts back to one with index larger by one and
+the same discount. The recurrence for $V$ adds $e+x-f(x)$.
+On reset, $D'=0$ and index one contributes at least $V_1(e)-\delta$.
+
+Subtract \eqref{bell} for an arbitrary comparator with carry $u$.
+The resulting difference telescopes with potential $Z_x=D_x(e,A)-W_x(u)$.
+It starts at zero and ends at least $-K$. At a boundary both rate values
+belong to $[-K,K]$ if $e\le u$, or $[0,2K]$ if $e>u$, since $W_x$
+is nondecreasing in its argument as a minimum of nondecreasing functions.
+Thus each jump costs at most $2K$. With $M$ resets, summing gives
+$C_s(q)\le\opt(q)+(2P-1)K+M\delta$.
+Only rent scales, so
+\[
+ C_s(a)\le\lambda C_s(q)-(\lambda-1)MK
+ \le\lambda\bigl(\opt(a)+(2P-1)K\bigr),
+\]
+using $\lambda\delta=(\lambda-1)K$ and $\opt(q)\le\opt(a)$.
+
+For a zero entry of $q$, the corresponding entry of $a$ is zero.
+Replace both by $\eta>0$, smaller than every positive entry of $q$.
+This preserves the envelope and $q$'s runs. Along the original threshold
+decisions all test values are affine and nondecreasing in $\eta$.
+Successful tests stay successful, and the finitely many failed tests remain
+strictly below $K$ for sufficiently small $\eta$. The decisions therefore
+stay fixed. Each schedule's cost is affine in $\eta$, and the optimum is
+the minimum of finitely many such costs. Letting $\eta\downarrow0$ proves
+the result. If $q$ is identically zero, so is $a$, and the bound is immediate.
+\end{proof}
+
+\begin{corollary}\label{approxmono}
+Under the hypotheses of Theorem~\ref{approx}, if $q$ is nondecreasing, then
+\[
+ C_{\thr}(a)\le\lambda\bigl(\opt(a)+PK\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Replay the threshold schedule $s$ for $a$ on $q$ and retain the notation
+$\theta,\delta,F$ above. Each cycle starts from zero carry. A completed
+cycle has rent $R\ge\theta$ and preterminal rent $R^-<K$. If $R\ge K$,
+the constant-tail argument in Theorem~\ref{runs} gives a benchmark sum
+at least $R+K$. If $\theta\le R<K$, its unfinished-cycle argument gives
+at least $2R\ge R+K-\delta$. A terminal cycle without a reset has
+benchmark sum at least its rent. For $M$ resets, summing yields
+$C_s(q)\le F(q)+M\delta$. Scaling rents as before gives
+$C_s(a)\le\lambda F(q)$. The comparator bound in Theorem~\ref{runs}
+is $\opt(q)\ge F(q)-PK$, since $P_+=P-1$. Finally
+$\opt(q)\le\opt(a)$, which proves the claim, including zero rates.
+\end{proof}
+
+\paragraph{Formal scope.}
+In the Lean namespace \texttt{GuardedRentOrBuy},
+\leanfile{GuardedRentOrBuy}{factor\_three} proves the competitive bound and
+\leanfile{GuardedRentOrBuyAdditive}{two\_block\_bound} proves the additive
+bound for two constant blocks. Their joint prefix-rule statement is\par\smallskip
+\centerline{\leanfile{SchiavoTwoRunRentOrBuy}{schiavo\_section5b\_third\_question}}\smallskip
+\noindent with constant $3$, as in Theorem~\ref{main}.
+All other results above have written proofs.
+
+\begin{samepage}
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}
+\raggedright
+\bibitem{H} T.~Harada, Y.~Kawase and H.~Sumita.
+\emph{Simultaneous competitive and regret guarantees for TCP acknowledgment}.
+\href{https://arxiv.org/abs/2610.13571v1}{arXiv:2610.13571v1} (2026).
+\bibitem{S} V.~Schiavo.
+\emph{A sharp additive bound for the threshold rule in repeated rent-or-buy}.
+\href{https://arxiv.org/abs/2611.06955v1}{arXiv:2611.06955v1} (2026).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{samepage}
+\end{document}
