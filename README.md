@@ -5,13 +5,15 @@
 We answer Schiavo’s third open question (arXiv:2611.06955v1, §5.B, p. 15) affirmatively: one guarded early reset at the first decrease yields a deterministic rule that is 3-competitive on all finite sessions with nonnegative increments and loses at most 2K on at most two constant runs, for every K > 0. Answers to the other three questions give the sharp loss PK for the threshold rule on P increasing runs, the bound PK for the drop-aware rule on arbitrary runs, and an approximate-run bound without the extra εK. Further corollaries determine the drop-aware rule’s exact price triples and improve the perturbation bound for increasing runs.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25249747](https://doi.org/10.5281/zenodo.25249747)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25249746](https://doi.org/10.5281/zenodo.25249746)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [schiavo-2026-two-run-rent-or-buy](https://mathesis-omega-research.apps.chrono-ai.fun/papers/schiavo-2026-two-run-rent-or-buy?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Answers to Schiavo’s questions on repeated rent-or-buy. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/schiavo-2026-two-run-rent-or-buy?version=2
+Haobo Ma, Wenlin Zhang (2026). Answers to Schiavo’s questions on repeated rent-or-buy. Mathesis, version 2. https://doi.org/10.5281/zenodo.25249747
 
 ## Statement progress
 
