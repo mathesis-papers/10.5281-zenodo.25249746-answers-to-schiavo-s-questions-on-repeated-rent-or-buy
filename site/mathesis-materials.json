@@ -1,6 +1,9 @@
 {
   "doi": "10.5281/zenodo.25249747",
-  "reading": {},
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25249746-answers-to-schiavo-s-questions-on-repeated-rent-or-buy/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25249746-answers-to-schiavo-s-questions-on-repeated-rent-or-buy/zh/"
+  },
   "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25249746-answers-to-schiavo-s-questions-on-repeated-rent-or-buy",
   "schema": "mathesis.materials.v1",
   "site_url": "https://papers.trureturing.org/10.5281-zenodo.25249746-answers-to-schiavo-s-questions-on-repeated-rent-or-buy/",
